@@ -1,20 +1,18 @@
 class Solution:
     def sortedSquares(self, n: list[int]) -> list[int]:
-        new=[]
+        new=[0] * len(n)
+        index = len(n)-1
         l=0
         r=len(n)-1
         while l<=r:
             left = n[l] ** 2
             right = n[r] ** 2
-            if left < right:
-                new.append(left)
+            if left > right:
+                new[index] = left
                 l+=1
-            elif left > right:
-                new.append(right)
+            else:
+                new[index] =  right
                 r-=1
-            elif left == right:
-                new.append(left)
-                l+=1
-        new.sort()
+            index-=1
         return new
         
