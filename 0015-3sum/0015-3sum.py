@@ -4,6 +4,9 @@ class Solution:
         res = set()
         i=0
         while i < len(n)-2:
+            if i>0 and n[i] == n[i-1]:
+                i+=1
+                continue
             j=i+1
             k=len(n)-1
             while j<k:
